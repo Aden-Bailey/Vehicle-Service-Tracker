@@ -6,7 +6,7 @@ The Vehicle Service Tracker is a secure web application
 that allows users to manage vehicles, track maintenance
 records, and monitor vehicle-related expenses.
 
-This application was developed for the CY310 Security
+This application was developed for the CY310 Security & Assurance
 course using Secure Software Development Life Cycle
 (Secure SDLC) principles.
 
