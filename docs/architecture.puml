@@ -1,0 +1,77 @@
+@startuml
+
+title Vehicle Service Tracker - System Architecture
+
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 45
+skinparam defaultTextAlignment center
+
+actor "User" as User
+
+rectangle "Presentation Layer" as Presentation #E3F2FD {
+    component "Web Browser" as Browser
+    component "HTML / CSS / Jinja2" as UI
+
+    Browser <--> UI
+}
+
+rectangle "Application Layer - Python Flask" as Application #E8F5E9 {
+    component "Authentication" as Auth
+    component "Vehicle Management" as Vehicles
+    component "Service Records" as Services
+    component "Expense Dashboard" as Dashboard
+
+    Auth -[hidden]right-> Vehicles
+    Vehicles -[hidden]right-> Services
+    Services -[hidden]right-> Dashboard
+}
+
+rectangle "Security Controls" as Security #FFF3E0 {
+    component "Password Hashing" as Hash
+    component "CSRF Protection" as CSRF
+    component "Rate Limiting" as Rate
+    component "Access Control" as Access
+    component "Input Validation" as Validation
+    component "Audit Logging" as Audit
+
+    Hash -[hidden]right-> CSRF
+    CSRF -[hidden]right-> Rate
+    Access -[hidden]right-> Validation
+    Validation -[hidden]right-> Audit
+
+    Hash -[hidden]down-> Access
+    CSRF -[hidden]down-> Validation
+    Rate -[hidden]down-> Audit
+}
+
+rectangle "Data Access Layer" as DataAccess #F3E5F5 {
+    component "database.py\nParameterized SQL" as Queries
+}
+
+database "SQLite Database" as DB {
+    component "Users" as UsersTable
+    component "Vehicles" as VehiclesTable
+    component "Service Records" as ServicesTable
+    component "Audit Logs" as AuditTable
+
+    UsersTable -[hidden]right-> VehiclesTable
+    ServicesTable -[hidden]right-> AuditTable
+
+    UsersTable -[hidden]down-> ServicesTable
+    VehiclesTable -[hidden]down-> AuditTable
+}
+
+User -down-> Browser
+Presentation <-down-> Application
+Application -down-> Security : Enforces
+Application -down-> DataAccess : Database operations
+Security -down-> DataAccess : Audit logging
+DataAccess <-down-> DB
+
+@enduml

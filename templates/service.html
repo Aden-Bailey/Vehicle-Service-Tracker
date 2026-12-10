@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-card">
+
+    <h1>Add Service Record</h1>
+
+    <p class="muted">
+        {{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}
+    </p>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label for="service_type">Service Type</label>
+        <input type="text" id="service_type"
+               name="service_type"
+               placeholder="Oil Change, Tire Replacement, etc."
+               maxlength="100" required>
+
+        <label for="service_date">Service Date</label>
+        <input type="date" id="service_date"
+               name="service_date" required>
+
+        <label for="mileage">Mileage at Service</label>
+        <input type="number" id="mileage"
+               name="mileage"
+               min="0" max="2000000"
+               value="{{ vehicle.mileage }}" required>
+
+        <label for="cost">Service Cost ($)</label>
+        <input type="number" id="cost"
+               name="cost"
+               min="0" max="1000000"
+               step="0.01" required>
+
+        <label for="notes">Additional Notes</label>
+        <textarea id="notes" name="notes"
+                  rows="4" maxlength="1000"
+                  placeholder="Optional service details"></textarea>
+
+        <button type="submit" class="full-width">
+            Save Service Record
+        </button>
+
+    </form>
+
+    <p>
+        <a href="{{ url_for('service_history', vehicle_id=vehicle.id) }}">
+            Back to Service History
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}
