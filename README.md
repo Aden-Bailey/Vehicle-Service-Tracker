@@ -186,6 +186,6 @@ development server, and in-memory rate-limit storage.
 
 Aden Bailey
 
-CY310 Security
+CY310 Security & Assurance
 
 Fall 2026
